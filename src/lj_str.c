@@ -63,9 +63,13 @@ int lj_str_haspattern(GCstr *s)
 {
   const char *p = strdata(s), *q = p + s->len;
   while (p < q) {
-    int c = *(const uint8_t *)p++;
-    if (lj_char_ispunct(c) && strchr("^$*+?.([%-", c))
+    switch (*(const uint8_t *)p++) {
+    case '^': case '$': case '*': case '+': case '?':
+    case '.': case '(': case '[': case '%': case '-':
       return 1;  /* Found a pattern matching char. */
+    default:
+      break;
+    }
   }
   return 0;  /* No pattern matching chars found. */
 }
@@ -367,4 +371,3 @@ void LJ_FASTCALL lj_str_init(lua_State *L)
   g->str.seed = lj_prng_u64(&g->prng);
   lj_str_resize(L, LJ_MIN_STRTAB-1);
 }
-

@@ -52,6 +52,19 @@ CCOPT_arm=
 CCOPT_arm64=
 CCOPT_ppc=
 CCOPT_mips=
+
+# Enable host-specific CPU tuning for local builds with:
+#   make LUAJIT_ENABLE_NATIVE=1
+ifdef LUAJIT_ENABLE_NATIVE
+CCOPT_x86+= -march=native -mtune=native
+CCOPT_x64+= -march=native -mtune=native
+endif
+
+# Enable AVX2 code generation for local builds with:
+#   make LUAJIT_ENABLE_AVX2=1
+ifdef LUAJIT_ENABLE_AVX2
+CCOPT_x64+= -mavx2
+endif
 #
 CCDEBUG=
 # Uncomment the next line to generate debug information:
